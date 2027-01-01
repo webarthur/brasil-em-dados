@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desnutrição infantil no Brasil — baixa altura (stunting) 1996–2024 por presidente</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:#eef1f4; color:#1a2332; }
+  main { max-width:1240px; margin:0 auto; padding:28px 20px 40px; }
+  .sheet { background:#fff; border-radius:16px; box-shadow:0 8px 30px rgba(15,23,42,.12); padding:30px 30px 22px; }
+  h1 { margin:0 0 8px; font-size:clamp(24px,3.6vw,38px); line-height:1.15; }
+  .sub { margin:0 0 6px; font-size:16px; line-height:1.5; color:#3c4a5e; max-width:920px; }
+  .sub strong { color:#1a2332; }
+  .insight { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 22px; }
+  .insight .chip { flex:1 1 220px; border-radius:10px; padding:10px 14px; font-size:14px; line-height:1.45; background:#f1f5f9; border-left:6px solid #94a3b8; }
+  .insight .chip b { display:block; font-size:17px; }
+  .chip.down { border-left-color:#0b3d91; } .chip.up { border-left-color:#d40000; } .chip.out { border-left-color:#15803d; }
+  h2.section { font-size:15px; text-transform:uppercase; letter-spacing:.06em; color:#64748b; margin:22px 0 10px; }
+  /* bloquinhos dos presidentes sobre o gráfico — distância segue altura da barra */
+  .chart-wrap { position:relative; margin-top:14px; }
+  #chart { width:100%; height:490px; }
+  #gov-chips { position:absolute; inset:0; pointer-events:none; }
+  .gov-chip { position:absolute; width:var(--w,92px); transform:translate(-50%,-100%); display:flex; flex-direction:column; align-items:center; gap:1px; text-align:center; }
+  .gov-chip .chip-flag { height:calc(var(--w,92px)*0.20); display:flex; align-items:flex-end; margin-bottom:3px; }
+  .gov-chip .chip-flag img { height:100%; width:auto; max-width:100%; object-fit:contain; display:block; filter:drop-shadow(0 1px 2px rgba(15,23,42,.25)); }
+  .gov-chip .chip-avatar { width:58%; aspect-ratio:1; border-radius:50%; border:calc(var(--w,92px)*0.028) solid var(--cor); overflow:hidden; background:#e2e8f0; position:relative; flex:none; box-shadow:0 2px 6px rgba(15,23,42,.18); }
+  .gov-chip .chip-avatar span { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:calc(var(--w,92px)*0.20); color:#475569; }
+  .gov-chip .chip-avatar img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center; display:block; }
+  .gov-chip .chip-nome { font-weight:800; font-size:calc(var(--w,92px)*0.175); line-height:1.15; color:#1a2332; background:rgba(255,255,255,.85); border-radius:4px; padding:0 4px; white-space:nowrap; }
+  .gov-chip .chip-pct { font-size:calc(var(--w,92px)*0.165); font-weight:800; line-height:1.15; background:rgba(255,255,255,.85); border-radius:4px; padding:0 4px; white-space:nowrap; }
+  .chip-pct.down { color:#15803d; } .chip-pct.up { color:#b91c1c; } .chip-pct.flat { color:#64748b; }
+  .gov-chip sup, td sup { font-size:.62em; line-height:0; }
+  details { margin-top:8px; font-size:14px; }
+  details summary { cursor:pointer; color:#2563eb; font-weight:600; padding:6px 0; }
+  table { border-collapse:collapse; width:100%; margin-top:8px; font-size:13.5px; }
+  th, td { border:1px solid #e2e8f0; padding:6px 9px; text-align:right; }
+  th { background:#f1f5f9; } th:first-child, td:first-child { text-align:left; }
+  footer { margin-top:22px; border-top:1px solid #e2e8f0; padding-top:14px; font-size:13px; line-height:1.65; color:#475569; }
+  footer h2 { font-size:14px; margin:0 0 6px; color:#1a2332; }
+  footer ul { margin:4px 0 10px; padding-left:18px; }
+  footer a { color:#2563eb; }
+  .small { font-size:12px; color:#94a3b8; }
+  @media (max-width:620px){ #chart{height:410px;} .sheet{padding:20px 14px;} }
+</style>
+</head>
+<body>
+<main>
+<div class="sheet">
+
+  <h1>Quem reduziu a desnutrição infantil no Brasil?</h1>
+  <p class="sub">
+    A <strong>baixa altura para a idade</strong> — crianças menores de 5 anos baixinhas demais —
+    revela desnutrição crônica: atraso que afeta corpo, aprendizagem e futuro. Medir cedo permite
+    agir no pré-natal e na alimentação infantil. Fonte: estimativas anuais da ONU (UNICEF, OMS e
+    Banco Mundial), de pesquisas de saúde no país.
+  </p>
+
+  <div class="insight">
+    <div class="chip down"><b>Queda inicial: 1996–2002</b>No governo FHC (PSDB), baixa altura de 13,0% (pesquisa 1996) → 8,6% = <strong>−4,4</strong> pontos percentuais.</div>
+    <div class="chip up"><b>Volta a subir: governos do PT</b>Lula (2003–2010): 8,1% → 6,7% = <strong>−1,4</strong> pontos percentuais; Dilma (2011–2016): 6,6% → 7,1% = <strong>+0,5</strong>; Lula (2023–2024): 8,7% → 8,9% = <strong>+0,2</strong>.</div>
+    <div class="chip out"><b>Peso baixo (agudo) em pesquisa</b>2,8% em 1996, 1,8% em 2007 e 3,4% em 2019 — só três pontos medidos, sem série anual.</div>
+  </div>
+
+  <h2 class="section">Baixa altura infantil (% de menores de 5 anos) por ano, 1996–2024</h2>
+  <div class="chart-wrap" id="chart-wrap">
+    <div id="chart" role="img" aria-label="Gráfico de barras da baixa altura em crianças menores de 5 anos no Brasil de 1996 a 2024, com cores por partido, bloquinhos com foto, apelido e variação de cada presidente acompanhando a altura das barras, barras claras estimadas de 1996 a 1999 e marcadores de peso baixo para altura nos anos de pesquisa"></div>
+    <div id="gov-chips" aria-label="Presidentes com variação da baixa altura no período, posicionados sobre suas barras"></div>
+  </div>
+
+  <h3>Dados em tabela</h3>
+  <div id="tabela-slot"></div>
+
+  <footer>
+    <h2>Fontes e notas metodológicas</h2>
+    <ul>
+      <li><strong>UNICEF/OMS/Banco Mundial — Joint Child Malnutrition Estimates (JME), via Banco Mundial</strong>: <code>SH.STA.STNT.ME.ZS</code> (baixa altura, estimativa modelada anual, % de menores de 5 anos) e <code>SH.STA.WAST.ZS</code> (peso baixo para altura, estimativas de pesquisas). Licença CC BY-4.0.
+        <a href="https://data.worldbank.org/indicator/SH.STA.STNT.ME.ZS?locations=BR" target="_blank" rel="noopener">data.worldbank.org/indicator/SH.STA.STNT.ME.ZS</a> ·
+        <a href="https://data.unicef.org/resources/jme/" target="_blank" rel="noopener">UNICEF DATA, Joint Child Malnutrition Estimates</a></li>
+      <li><strong>Imagens</strong>: fotos oficiais e bandeiras/símbolos dos partidos via Wikimedia Commons (PT e PL: bandeiras registradas; PSDB e MDB: logotipos oficiais).
+        <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">commons.wikimedia.org</a></li>
+      <li><strong>Gráfico</strong>: Apache ECharts 5 (licença Apache-2.0) via CDN jsDelivr. Dados completos em JSON embutido nesta página (<code>&lt;script type="application/json" id="dados"&gt;</code>).</li>
+    </ul>
+    <ul>
+      <li><strong>Diferença no bloquinho em pontos percentuais</strong> = último ano − primeiro ano nas barras, sobre a baixa altura modelada — não é variação relativa %. Ex.: Lula 2003–2010: 6,7 − 8,1 = −1,4 (em termos relativos seria −17,3%).</li>
+      <li><strong>Modelado ≠ medido todo ano</strong>: a série anual de baixa altura é modelo JME que interpola anos sem pesquisa nacional de saúde/nutrição — a suavidade ano a ano vem do modelo. Intervalos de incerteza são largos e se sobrepõem (ex.: 2024 = 8,9%, intervalo 7,4–10,7% no JME): variações pequenas entre anos vizinhos não são diferenças comprovadas.</li>
+      <li><strong>Peso baixo (agudo) esparso</strong>: só há pontos em anos de pesquisa harmonizada pelo JME (no recorte: 1996 = 2,8%, 2007 = 1,8% e 2019 = 3,4%). Sem linha anual — ligar os pontos inventaria meses sem medição.</li>
+      <li><strong>Estimativa 1996–1999 (* na tabela, barras claras no gráfico)</strong>: não há série anual modelada antes de 2000. Os anos foram estimados por <strong>spline monotônica PCHIP</strong> (mesmo método da página de PoU) sobre: 1996 = 13,0% (pesquisa nacional harmonizada JME via <code>SH.STA.STNT.ZS</code>, arredondado no Banco Mundial), 2000 = 9,9% (modelo JME), 2001 = 9,2% (modelo, só ajuda a forma perto de 2000). Valores gerados: 1997 = 12,2%, 1998 = 11,4%, 1999 = 10,6%. Barras claras (opacidade reduzida) identificam o trecho estimado no gráfico; na tabela, estimado marcado com * sobrescrito. De 2000 em diante, modelo oficial sem alteração. Bloquinho FHC recalculado desde 1996.</li>
+      <li><strong>Definições</strong>: baixa altura = altura/idade abaixo de −2 desvios-padrão do padrão OMS de crescimento (crônica); peso baixo = peso/altura abaixo de −2 (aguda, mais sensível a crises recentes e sazonalidade da pesquisa).</li>
+      <li><strong>Causalidade</strong>: baixa altura infantil reflete anos de condições de vida (renda, saneamento, saúde, alimentação da mãe e da criança) — defasagem maior que a do PoU; coincidir com período de governo não prova causa única.</li>
+    </ul>
+    <p class="small">Mesmo estilo das páginas de PoU (`index.html`) e FIES (`fies.html`); página única, fotos carregadas do Wikimedia Commons.</p>
+  </footer>
+
+</div>
+</main>
+
+<script type="application/json" id="dados">
+{
+  "indicador": "Prevalence of stunting, height for age (modeled estimate, % of children under 5) — SDG 2.2.1",
+  "pais": "Brasil",
+  "anoInicio": 1996,
+  "anoFim": 2024,
+  "serie": [
+    {"ano": 1996, "pou": 13.0, "estimado": true},
+    {"ano": 1997, "pou": 12.2, "estimado": true},
+    {"ano": 1998, "pou": 11.4, "estimado": true},
+    {"ano": 1999, "pou": 10.6, "estimado": true},
+    {"ano": 2000, "pou": 9.9},
+    {"ano": 2001, "pou": 9.2},
+    {"ano": 2002, "pou": 8.6},
+    {"ano": 2003, "pou": 8.1},
+    {"ano": 2004, "pou": 7.7},
+    {"ano": 2005, "pou": 7.4},
+    {"ano": 2006, "pou": 7.2},
+    {"ano": 2007, "pou": 7.0},
+    {"ano": 2008, "pou": 6.9},
+    {"ano": 2009, "pou": 6.8},
+    {"ano": 2010, "pou": 6.7},
+    {"ano": 2011, "pou": 6.6},
+    {"ano": 2012, "pou": 6.6},
+    {"ano": 2013, "pou": 6.7},
+    {"ano": 2014, "pou": 6.8},
+    {"ano": 2015, "pou": 6.9},
+    {"ano": 2016, "pou": 7.1},
+    {"ano": 2017, "pou": 7.3},
+    {"ano": 2018, "pou": 7.5},
+    {"ano": 2019, "pou": 7.7},
+    {"ano": 2020, "pou": 8.0},
+    {"ano": 2021, "pou": 8.2},
+    {"ano": 2022, "pou": 8.5},
+    {"ano": 2023, "pou": 8.7},
+    {"ano": 2024, "pou": 8.9}
+  ],
+  "pesoBaixoPesquisa": [
+    {"ano": 1996, "pou": 2.8},
+    {"ano": 2007, "pou": 1.8},
+    {"ano": 2019, "pou": 3.4}
+  ],
+  "governos": [
+    {
+      "id": "fhc",
+      "presidente": "Fernando Henrique Cardoso",
+      "presidenteCurto": "Fernando Henrique Cardoso",
+      "apelido": "FHC",
+      "partidoSigla": "PSDB",
+      "partidoNome": "Partido da Social Democracia Brasileira",
+      "cor": "#2f6fb2",
+      "periodoGoverno": "1995–2002",
+      "inicioBarras": 1996, "fimBarras": 2002,
+      "foto": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Fernando_Henrique_Cardoso_%281999%29.jpg/500px-Fernando_Henrique_Cardoso_%281999%29.jpg",
+      "simbolo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/2023_logo_of_the_Brazilian_Social_Democracy_Party.svg/500px-2023_logo_of_the_Brazilian_Social_Democracy_Party.svg.png",
+      "simboloTipo": "logotipo do partido",
+      "nota": "* 1996–1999 estimados por spline; peso baixo em pesquisa: 2,8% em 1996."
+    },
+    {
+      "id": "lula1",
+      "presidente": "Luiz Inácio Lula da Silva",
+      "presidenteCurto": "Lula",
+      "apelido": "Lula",
+      "partidoSigla": "PT",
+      "partidoNome": "Partido dos Trabalhadores",
+      "cor": "#ee0000",
+      "periodoGoverno": "2003–2010",
+      "inicioBarras": 2003, "fimBarras": 2010,
+      "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Foto_oficial_de_Luiz_In%C3%A1cio_Lula_da_Silva_%28ombros%29_denoise.jpg/500px-Foto_oficial_de_Luiz_In%C3%A1cio_Lula_da_Silva_%28ombros%29_denoise.jpg",
+      "simbolo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Partido_dos_Trabalhadores_bandeira.svg/500px-Partido_dos_Trabalhadores_bandeira.svg.png",
+      "simboloTipo": "bandeira do partido",
+      "nota": "Peso baixo em pesquisa: 1,8% em 2007."
+    },
+    {
+      "id": "dilma",
+      "presidente": "Dilma Rousseff",
+      "presidenteCurto": "Dilma Rousseff",
+      "apelido": "Dilma",
+      "partidoSigla": "PT",
+      "partidoNome": "Partido dos Trabalhadores",
+      "cor": "#e67e00",
+      "periodoGoverno": "2011–2016",
+      "inicioBarras": 2011, "fimBarras": 2016,
+      "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Dilma_Rousseff_-_foto_oficial_2011-01-09.jpg/500px-Dilma_Rousseff_-_foto_oficial_2011-01-09.jpg",
+      "simbolo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Partido_dos_Trabalhadores_bandeira.svg/500px-Partido_dos_Trabalhadores_bandeira.svg.png",
+      "simboloTipo": "bandeira do partido",
+      "nota": "Peso baixo: sem ponto de pesquisa em 2011–2016."
+    },
+    {
+      "id": "temer",
+      "presidente": "Michel Temer",
+      "presidenteCurto": "Michel Temer",
+      "apelido": "Temer",
+      "partidoSigla": "MDB",
+      "partidoNome": "Movimento Democrático Brasileiro",
+      "cor": "#16a34a",
+      "periodoGoverno": "2016–2018",
+      "inicioBarras": 2017, "fimBarras": 2018,
+      "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Michel_Temer_%28foto_oficial%29_%28cropped_2%29.jpg/500px-Michel_Temer_%28foto_oficial%29_%28cropped_2%29.jpg",
+      "simbolo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Movimento_Democr%C3%A1tico_Brasileiro_%282017%29.svg/500px-Movimento_Democr%C3%A1tico_Brasileiro_%282017%29.svg.png",
+      "simboloTipo": "logotipo do partido",
+      "nota": "Peso baixo: sem ponto de pesquisa em 2017–2018."
+    },
+    {
+      "id": "bolsonaro",
+      "presidente": "Jair Bolsonaro",
+      "presidenteCurto": "Bolsonaro",
+      "apelido": "Bolsonaro",
+      "partidoSigla": "PL",
+      "partidoNome": "Partido Liberal",
+      "cor": "#0b3d91",
+      "periodoGoverno": "2019–2022",
+      "inicioBarras": 2019, "fimBarras": 2022,
+      "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Jair_Bolsonaro_2019_Portrait_%283x4_cropped_center%29.jpg/500px-Jair_Bolsonaro_2019_Portrait_%283x4_cropped_center%29.jpg",
+      "simbolo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Bandeira_do_Partido_Liberal_%28Brasil%29.svg/500px-Bandeira_do_Partido_Liberal_%28Brasil%29.svg.png",
+      "simboloTipo": "bandeira do partido",
+      "nota": "Peso baixo em pesquisa: 3,4% em 2019."
+    },
+    {
+      "id": "lula3",
+      "presidente": "Luiz Inácio Lula da Silva",
+      "presidenteCurto": "Lula",
+      "apelido": "Lula",
+      "partidoSigla": "PT",
+      "partidoNome": "Partido dos Trabalhadores",
+      "cor": "#ee0000",
+      "periodoGoverno": "2023–presente",
+      "inicioBarras": 2023, "fimBarras": 2024,
+      "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Foto_oficial_de_Luiz_In%C3%A1cio_Lula_da_Silva_%28ombros%29_denoise.jpg/500px-Foto_oficial_de_Luiz_In%C3%A1cio_Lula_da_Silva_%28ombros%29_denoise.jpg",
+      "simbolo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Partido_dos_Trabalhadores_bandeira.svg/500px-Partido_dos_Trabalhadores_bandeira.svg.png",
+      "simboloTipo": "bandeira do partido",
+      "nota": "Peso baixo: sem ponto de pesquisa após 2019."
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var DADOS = JSON.parse(document.getElementById("dados").textContent);
+  var serie = DADOS.serie, governos = DADOS.governos, pesoBaixo = DADOS.pesoBaixoPesquisa;
+
+  /* ---- funções puras ---- */
+  var fmt = function (n) { return String(Math.round(n * 10) / 10).replace(".", ","); };
+  var fmtPct = function (n) { return fmt(n) + "%"; };
+  var fmtValor = function (p) { return p.estimado ? fmtPct(p.pou) + "<sup>*</sup>" : fmtPct(p.pou); };
+  var pontosDoPeriodo = function (g) {
+    return serie.filter(function (p) { return p.ano >= g.inicioBarras && p.ano <= g.fimBarras; });
+  };
+  var variacao = function (g) {
+    var pts = pontosDoPeriodo(g), ini = pts[0], fim = pts[pts.length - 1];
+    return { ini: ini, fim: fim, pct: (fim.pou - ini.pou) / ini.pou * 100, estimado: !!(ini.estimado || fim.estimado) };
+  };
+  var governoDoAno = function (ano) {
+    return governos.filter(function (g) { return ano >= g.inicioBarras && ano <= g.fimBarras; })[0] || null;
+  };
+  var pesoBaixoMap = function () {
+    var m = {};
+    pesoBaixo.forEach(function (p) { m[p.ano] = p.pou; });
+    return m;
+  };
+  var intervalRange = function (ini, fim) {
+    var r = [], a;
+    for (a = ini; a <= fim; a++) r.push(a);
+    return r;
+  };
+  var todosAnos = intervalRange(DADOS.anoInicio, DADOS.anoFim);
+  var seriePorAno = function () {
+    var m = {};
+    serie.forEach(function (p) { m[p.ano] = p; });
+    return m;
+  }();
+  var iniciais = function (nome) {
+    return nome.split(" ").filter(function (w) { return w.length > 2; }).slice(0, 2).map(function (w) { return w[0]; }).join("").toUpperCase();
+  };
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
+
+  /* ---- bloquinhos sobre as barras: bandeira + avatar + apelido + diferença ---- */
+  var anoMeio = function (g) { return Math.round((g.inicioBarras + g.fimBarras) / 2); };
+  var chipHTML = function (g) {
+    var v = variacao(g);
+    var pp = Math.round((v.fim.pou - v.ini.pou) * 10) / 10;
+    var seta = pp < 0 ? "↓" : pp > 0 ? "↑" : "=";
+    var classe = pp < 0 ? "down" : pp > 0 ? "up" : "flat";
+    return '<div class="gov-chip" style="--cor:' + g.cor + '" title="' + esc(g.presidente) + ' (' + g.partidoSigla + ', ' + g.periodoGoverno + ')">'
+      + '<div class="chip-flag"><img src="' + g.simbolo + '" alt="' + esc(g.simboloTipo) + ' — ' + esc(g.partidoNome) + ' (' + g.partidoSigla + ')" onerror="this.remove()"></div>'
+      + '<div class="chip-avatar"><span>' + esc(iniciais(g.presidente)) + '</span><img src="' + g.foto + '" alt="Foto de ' + esc(g.presidente) + '" onerror="this.remove()"></div>'
+      + '<div class="chip-nome">' + esc(g.apelido || g.presidenteCurto) + '</div>'
+      + '<div class="chip-pct ' + classe + '">' + seta + ' ' + Math.abs(pp).toFixed(1).replace(".", ",") + '</div>'
+      + '</div>';
+  };
+  document.getElementById("gov-chips").innerHTML = governos.map(chipHTML).join("");
+
+  /* ---- tabela acessível ---- */
+  var pb = pesoBaixoMap();
+  var linhas = todosAnos.map(function (ano) {
+    var p = seriePorAno[ano];
+    var g = governoDoAno(ano);
+    var celAltura = p ? fmtValor(p) + (ano === 1996 ? " (pesquisa)" : "") : "—";
+    return "<tr><td>" + ano + "</td><td>" + (g ? esc(g.presidenteCurto) + " (" + g.partidoSigla + ")" : "—") + "</td><td>" + celAltura + "</td><td>" + (pb[ano] !== undefined ? fmtPct(pb[ano]) : "—") + "</td></tr>";
+  }).join("");
+  document.getElementById("tabela-slot").innerHTML =
+    "<table><thead><tr><th>Ano</th><th>Presidente (partido)</th><th>Baixa altura</th><th>Peso baixo (pesquisa)</th></tr></thead><tbody>" + linhas + "</tbody></table>"
+    + '<p class="small">* Estimado por spline 1996–1999 (ver rodapé); 1996 é pesquisa. De 2000 em diante, modelo anual JME. Peso baixo só em anos de pesquisa harmonizada.</p>';
+
+  /* ---- gráfico Apache ECharts ---- */
+  var dadosBarras = todosAnos.map(function (ano) {
+    var p = seriePorAno[ano];
+    var g = governoDoAno(ano);
+    return { value: p ? p.pou : null, ano: ano, estimado: !!(p && p.estimado),
+      governo: g ? g.presidenteCurto : "", partido: g ? g.partidoSigla : "",
+      periodo: g ? g.inicioBarras + "–" + g.fimBarras : "",
+      itemStyle: { color: g ? g.cor : "#cbd5e1", opacity: p && p.estimado ? 0.45 : 1, borderRadius: [5, 5, 0, 0] } };
+  });
+  var dadosPesoBaixo = todosAnos.map(function (ano) {
+    return pb[ano] !== undefined ? { value: pb[ano], ano: ano } : null;
+  });
+
+  var chart = echarts.init(document.getElementById("chart"));
+  chart.setOption({
+    tooltip: {
+      trigger: "item",
+      formatter: function (params) {
+        var d = params.data;
+        if (params.seriesName === "Peso baixo (pesquisa)") {
+          return "<strong>" + d.ano + " — pesquisa</strong><br>Peso baixo para altura: <strong>" + fmtPct(d.value) + "</strong>"
+            + "<br><span style='color:#94a3b8'>ponto de pesquisa, não série anual</span>";
+        }
+        return "<strong>" + d.ano + "</strong><br>Baixa altura: <strong>" + fmtPct(d.value) + "</strong>"
+          + (d.estimado ? "<br><span style='color:#94a3b8'>estimado por spline (ver rodapé)</span>" : "")
+          + (d.governo ? "<br>" + esc(d.governo) + " (" + d.partido + ")<br><span style='color:#94a3b8'>barras " + d.periodo + "</span>" : "");
+      }
+    },
+    grid: { left: 52, right: 26, top: 100, bottom: 80 },
+    xAxis: {
+      type: "category", data: todosAnos.map(function (a) { return String(a); }),
+      axisLabel: { fontSize: 11, interval: 0, rotate: 45 },
+      axisTick: { alignWithLabel: true }
+    },
+    yAxis: {
+      type: "value", min: 0, max: 15, interval: 3,
+      name: "% de menores de 5 anos", nameLocation: "middle", nameGap: 42,
+      axisLabel: { formatter: function (v) { return fmt(v); } },
+      splitLine: { lineStyle: { color: "#e2e8f0" } }
+    },
+    series: [
+      {
+        name: "Baixa altura (modelada)", type: "bar", data: dadosBarras, barWidth: "58%", animation: false,
+        label: { show: true, position: "top", fontSize: 11.5, fontWeight: "bold", color: "#334155",
+          formatter: function (params) { return fmt(params.data.value); } }
+      },
+      {
+        name: "Peso baixo (pesquisa)", type: "line", data: dadosPesoBaixo, connectNulls: false,
+        animation: false, symbol: "circle", symbolSize: 15, showSymbol: true,
+        lineStyle: { opacity: 0 }, itemStyle: { color: "#7c2d12", borderColor: "#fff", borderWidth: 2 }, z: 5,
+        label: { show: true, position: "bottom", fontSize: 11.5, fontWeight: "bold", color: "#7c2d12", backgroundColor: "rgba(255,255,255,.88)", borderRadius: 3, padding: [1, 4],
+          formatter: function (params) { return fmt(params.data.value); } }
+      }
+    ]
+  });
+  /* posiciona cada bloquinho sobre a barra do meio do período, seguindo sua altura */
+  var posicionarChips = function () {
+    var els = document.getElementById("gov-chips").children;
+    var largura = document.getElementById("chart-wrap").clientWidth;
+    var pts = governos.map(function (g) {
+      var meio = anoMeio(g);
+      var ponto = seriePorAno[meio];
+      var px = chart.convertToPixel({ seriesIndex: 0 }, [todosAnos.indexOf(meio), ponto.pou]);
+      return { x: px[0], y: px[1] };
+    });
+    pts.forEach(function (pt, i) {
+      var distMin = 96;
+      if (i > 0) distMin = Math.min(distMin, Math.abs(pt.x - pts[i - 1].x));
+      if (i < pts.length - 1) distMin = Math.min(distMin, Math.abs(pts[i + 1].x - pt.x));
+      var w = Math.max(46, Math.min(96, distMin * 0.94));
+      var x = Math.max(w / 2, Math.min(pt.x, largura - w / 2));
+      var margem = Math.max(34, w * 0.55);
+      els[i].style.left = x + "px";
+      els[i].style.top = (pt.y - margem) + "px";
+      els[i].style.setProperty("--w", w + "px");
+    });
+  };
+  posicionarChips();
+  window.addEventListener("resize", function () { chart.resize(); posicionarChips(); });
+})();
+</script>
+</body>
+</html>
